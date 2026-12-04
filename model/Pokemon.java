@@ -14,7 +14,7 @@ public class Pokemon {
     private int special_defense;
     private int speed;
 
-    // metodos -------------------------------------------------------
+    // Construtor -------------------------------------------------------
 
     public Pokemon(String n, String t1, String t2, int h, int a, int d, int sa, int sd, int sp) throws PokeEx{
 

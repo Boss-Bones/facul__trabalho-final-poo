@@ -8,8 +8,6 @@ public class Movimento {
     private String descricao;
 
 
-    // metodos ---------------------------------------------------------
-
     public Movimento(String n, String t, int pwr, int acc, String d) throws PokeEx{
         if(pwr < 10  || pwr > 300){
             throw new PokeEx("Poder deve ser entre 10 e 300");

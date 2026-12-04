@@ -8,9 +8,6 @@ public class Geracao {
     private String plataforma;
     private List<Jogo> jogos;
 
-    // metodos -------------------------------------------------------
-
-
     // ------------ CONSTRUTOR -----------------
     public Geracao(int g, String plt) throws PokeEx{
         
