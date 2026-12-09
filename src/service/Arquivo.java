@@ -1,11 +1,16 @@
 package src.service;
-
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+
+import src.model.Geracao;
+import src.model.Learnset;
+import src.model.Movimento;
+import src.model.PokeEx;
+import src.model.Pokemon;
+
 import java.io.IOException;
 import java.nio.file.Files;
-
 
 // acho que isso pode ser classificado como uma dependência, pois a classe pega objetos de outras classes
 // como argumento apenas, modifica e encerra, não guarda nada de outras classes como atributo
