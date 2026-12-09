@@ -1,3 +1,5 @@
+package src.model;
+
 public class Movimento {
 
     // atributos -------------------------------------------------------
@@ -7,6 +9,8 @@ public class Movimento {
     private int precisao;
     private String descricao;
 
+
+    // metodos ---------------------------------------------------------
 
     public Movimento(String n, String t, int pwr, int acc, String d) throws PokeEx{
         if(pwr < 10  || pwr > 300){
@@ -44,16 +48,13 @@ public class Movimento {
         this.tipo = tipo;
     }
 
-
     public int getPoder() {
         return poder;
     }
 
-
     public void setPoder(int poder) {
         this.poder = poder;
     }
-
 
     public int getPrecisao() {
         return precisao;
@@ -73,6 +74,13 @@ public class Movimento {
     public void setDescricao(String descricao) {
         this.descricao = descricao;
     }
+
+    // -------------------- MÉTODOS ------------------
+    // tudo string pra salvar no arquivo
+    public String csvMovimento(){
+        return this.nome + ";" + this.tipo + ";" + this.poder + ";" + this.precisao + ";" + this.descricao;
+    }
+
 
     
 }

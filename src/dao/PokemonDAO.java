@@ -1,3 +1,4 @@
+package src.dao;
 public class PokemonDAO
 {
     public void adicionarPokemon()

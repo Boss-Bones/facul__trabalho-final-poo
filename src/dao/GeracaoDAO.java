@@ -1,25 +1,22 @@
-package dao;
+package src.dao;
 
-import model.Geracao;
-import model.Jogo;
-import model.PokeEx;
+import src.model.Geracao;
+import src.model.Jogo;
+import src.model.PokeEx;
 
 public class GeracaoDAO 
 {
-    public void adicionarJogo(String n, String r, int a) throws PokeEx{
+    
+    public void inserirGeracao()
+    
+    public void removerGeracao()
+    
+    public void listarTodos() // vai listar todos os jogos e suas respectivas gerações
+    // o jogo pode estar uma geração
+    
+    public void inserirJogo(String n, String r, int a) throws PokeEx{
         
         jogos.add(new Jogo(n,r,a));
-    }
-
-    public void inserirGeracao()
-
-    public void listarTodos()
-
-    public void listarJogo()
-    {
-        for(int i=0; i<jogos.size(); i++){
-            System.out.println((i+1) + " - " + jogos.get(i));
-        }
     }
 
     public void removerJogo(String n){

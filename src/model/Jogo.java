@@ -1,3 +1,5 @@
+package src.model;
+
 public class Jogo {
 
     // atributos -----------------------------------------------------
@@ -29,5 +31,13 @@ public class Jogo {
     public int getAno() {
         return ano;
     }
+
+    
+    // -------------------- MÉTODOS ------------------
+    // tudo string pra salvar no arquivo
+    public String csvJogos(){
+        return this.nome + ";" + this.regiao + ";" + this.ano;
+    }
+
 }
 

@@ -1,3 +1,5 @@
+package src.model;
+
 public class Pokemon {
 
 
@@ -14,7 +16,7 @@ public class Pokemon {
     private int special_defense;
     private int speed;
 
-    // Construtor -------------------------------------------------------
+    // metodos -------------------------------------------------------
 
     public Pokemon(String n, String t1, String t2, int h, int a, int d, int sa, int sd, int sp) throws PokeEx{
 
@@ -111,5 +113,13 @@ public class Pokemon {
 
     public void setSpeed(int speed) {
         this.speed = speed;
+    }
+
+
+    // -------------------- MÉTODOS ------------------
+    // tudo string pra salvar no arquivo
+    public String csvPokemon(){
+        return this.nome + ";" + this.tipo1 + ";" + this.tipo2 + ";" + this.hp + ";" + this.attack + ";"
+        + this.defense + ";" + this.special_attack + ";" + this.special_defense + ";" + this.speed;
     }
 }

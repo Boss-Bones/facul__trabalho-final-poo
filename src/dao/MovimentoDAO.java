@@ -1,3 +1,4 @@
+package src.dao;
 public class MovimentoDAO
 {
     public void adicionarMovimento()
