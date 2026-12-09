@@ -48,5 +48,6 @@ public class Geracao {
     // -------------------- MÉTODOS ------------------
     // tudo string pra salvar no arquivo
 
+    public void addJogo(String n, String r, int a) throws PokeEx { this.jogos.add(new Jogo(n, r, a)); }
 
 } // fim da classe
