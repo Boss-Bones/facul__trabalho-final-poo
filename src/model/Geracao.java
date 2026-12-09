@@ -32,14 +32,12 @@ public class Geracao {
     // faltou add jogos
 
 
-    // -------------------- GETTERS -----------------
-    public Integer getGeracao() {
-        return geracao;
-    }
+    // -------------------- GETTERS E SETTERS -----------------
+    public Integer getGeracao() { return geracao; }
+    public void setGeracao(Integer geracao) { this.geracao = geracao; }
 
-    public String getPlataforma() {
-        return plataforma;
-    }
+    public String getPlataforma() { return plataforma; }
+    public void setPlataforma(String plataforma){ this.plataforma = plataforma; }
 
     public List<Jogo> getJogos() {
         return Collections.unmodifiableList(jogos);
@@ -49,24 +47,6 @@ public class Geracao {
 
     // -------------------- MÉTODOS ------------------
     // tudo string pra salvar no arquivo
-    public String csvGeracao(){
-        return this.geracao.toString() + ";" + this.plataforma;
-    }
 
-    public void addJogo(String n, String r, int a) throws PokeEx{
-        this.jogos.add(new Jogo(n,r,a));
-    }
-
-
-
-    public boolean removerJogo(String nome) {
-        for(int i = 0; i < jogos.size(); i++) {
-            if(jogos.get(i).getNome().equalsIgnoreCase(nome)) {
-                jogos.remove(i);
-                return true;
-            }
-        }
-        return false;
-    }
 
 } // fim da classe

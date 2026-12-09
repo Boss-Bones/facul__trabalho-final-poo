@@ -29,51 +29,40 @@ public class Movimento {
 
     // getters e setters (vscode gerou automatico)
 
-    public String getNome() {
-        return nome;
+    public String getNome() { return nome; }
+    public void setNome(String nome) { this.nome = nome; }
+
+    public String getTipo() { return tipo; }
+    public void setTipo(String tipo) { this.tipo = tipo; }
+
+    public int getPoder() { return poder; }
+    public void setPoder(int poder) 
+    {
+        if (poder < 10 || poder > 300)
+        {
+            this.poder = 0;
+        }
+        else
+        {
+            this.poder = poder;
+        }
     }
 
-
-    public void setNome(String nome) {
-        this.nome = nome;
+    public int getPrecisao() { return precisao; }
+    public void setPrecisao(int precisao) 
+    { 
+        if (precisao < 30 || precisao > 100) 
+        {
+            this.precisao = 0;   
+        }
+        else
+        {
+            this.precisao = precisao;
+        }
     }
 
-
-    public String getTipo() {
-        return tipo;
-    }
-
-
-    public void setTipo(String tipo) {
-        this.tipo = tipo;
-    }
-
-    public int getPoder() {
-        return poder;
-    }
-
-    public void setPoder(int poder) {
-        this.poder = poder;
-    }
-
-    public int getPrecisao() {
-        return precisao;
-    }
-
-
-    public void setPrecisao(int precisao) {
-        this.precisao = precisao;
-    }
-
-
-    public String getDescricao() {
-        return descricao;
-    }
-
-
-    public void setDescricao(String descricao) {
-        this.descricao = descricao;
-    }
+    public String getDescricao() { return descricao; }
+    public void setDescricao(String descricao) { this.descricao = descricao; }
 
     // -------------------- MÉTODOS ------------------
     // tudo string pra salvar no arquivo

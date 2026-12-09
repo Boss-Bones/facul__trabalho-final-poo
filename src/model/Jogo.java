@@ -1,5 +1,6 @@
 package src.model;
 
+
 public class Jogo {
 
     // atributos -----------------------------------------------------
@@ -11,7 +12,7 @@ public class Jogo {
     // ---------------- CONSTRUTOR -----------------
     Jogo(String n, String r, int a) throws PokeEx{
         if(a < 1996 || a > 2026){
-            throw new PokeEx("Pokemon existe entre 1996 e a data atual");
+            throw new PokeEx("Pokemon existe entre 1996 e a data atual"); // data inválida
         }
 
         this.nome = n;
@@ -20,23 +21,28 @@ public class Jogo {
     }
 
     // ---------------- GETTERS --------------------
-    public String getNome(){
-        return this.nome;
-    }
+    public String getNome(){ return this.nome; }
+    public void setNome(String nome){ this.nome = nome; }
 
-    public String getRegiao() {
-        return regiao;
-    }
+    public String getRegiao() { return regiao; }
+    public void setRegiao(String regiao) { this.regiao = regiao; }
 
-    public int getAno() {
-        return ano;
+    public int getAno() { return ano; }
+    public void setAno(int ano)
+    {
+        if (ano < 1996 || ano > 2026) {
+            this.ano = 0;
+        }
+        else
+        {
+            this.ano = ano;
+        }
     }
-
     
     // -------------------- MÉTODOS ------------------
     // tudo string pra salvar no arquivo
     public String csvJogos(){
-        return this.nome + ";" + this.regiao + ";" + this.ano;
+        return this.nome + ";" + this.regiao + ";" + this.ano; // tem que alterar
     }
 
 }

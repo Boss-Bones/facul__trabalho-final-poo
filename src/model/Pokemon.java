@@ -43,76 +43,91 @@ public class Pokemon {
 
     // getters e setters (vscode gerou automatico)
 
-    public String getNome() {
-        return nome;
-    }
+    public String getNome() { return nome; }
+    public void setNome(String nome) { this.nome = nome; }
 
-    public void setNome(String nome) {
-        this.nome = nome;
-    }
+    public String getTipo1() { return tipo1; }
+    public void setTipo(String tipo1) { this.tipo1 = tipo1; }
 
-    public String getTipo1() {
-        return tipo1;
-    }
-
-    public void setTipo(String tipo1) {
-        this.tipo1 = tipo1;
-    }
-
-    public String getTipo2() {
-        return tipo2;
-    }
-
-    public void setTipo2(String tipo2) {
-        this.tipo2 = tipo2;
-    }
+    public String getTipo2() { return tipo2; }
+    public void setTipo2(String tipo2) { this.tipo2 = tipo2; }
     
-    public int getHp() {
-        return hp;
+    public int getHp() { return hp; }
+    public void setHp(int hp) 
+    { 
+        if(hp < 1 || hp > 255)
+        {
+            this.hp = 0;
+        }
+        else
+        {
+            this.hp = hp;
+        }
     }
 
-    public void setHp(int hp) {
-        this.hp = hp;
+    public int getAttack() { return attack; }
+    public void setAttack(int attack) 
+    { 
+        if(attack < 1 || attack > 255)
+        {
+            this.attack = 0;
+        }
+        else
+        {
+            this.attack = attack;
+        }
     }
 
-    public int getAttack() {
-        return attack;
+    public int getDefense() { return defense; }
+    public void setDefense(int defense) 
+    { 
+        if(defense < 1 || defense > 255)
+        {
+            this.defense = 0;
+        }
+        else
+        {
+            this.defense = defense;
+        }
     }
 
-    public void setAttack(int attack) {
-        this.attack = attack;
+    public int getSpecial_attack() { return special_attack; }
+    public void setSpecial_attack(int special_attack) 
+    { 
+        if(special_attack < 1 || special_attack > 255)
+        {
+            this.special_attack = 0;
+        }
+        else
+        {
+            this.special_attack = special_attack;
+        }
     }
 
-    public int getDefense() {
-        return defense;
+    public int getSpecial_defense() { return special_defense; }
+    public void setSpecial_defense(int special_defense)
+    { 
+        if(special_defense < 1 || special_defense > 255)
+        {
+            this.special_defense = 0;
+        }
+        else
+        {
+            this.special_defense = special_defense;
+        }
     }
 
-    public void setDefense(int defense) {
-        this.defense = defense;
-    }
-
-    public int getSpecial_attack() {
-        return special_attack;
-    }
-
-    public void setSpecial_attack(int special_attack) {
-        this.special_attack = special_attack;
-    }
-
-    public int getSpecial_defense() {
-        return special_defense;
-    }
-
-    public void setSpecial_defense(int special_defense) {
-        this.special_defense = special_defense;
-    }
-
-    public int getSpeed() {
-        return speed;
-    }
-
-    public void setSpeed(int speed) {
-        this.speed = speed;
+    public int getSpeed() { return speed; }
+    public void setSpeed(int speed) 
+    { 
+        if(speed < 1 || speed > 255)
+        {
+            this.speed = 0;
+        }
+        else
+        {
+            this.speed = speed;
+        }
     }
 
 
