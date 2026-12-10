@@ -14,27 +14,31 @@ import java.util.List;
 public class GeracaoDAO 
 {
     
-    public void inserirGeracao(){}
+    public void inserirGeracao()
+    {
+        
+    }
     
     public void removerGeracao(){}
     
     public void listarTodos(){} // vai listar todos os jogos e suas respectivas gerações
     // o jogo pode estar em uma geração
 
-    public void inserirJogo(Geracao jogo) throws SQLException
+    public void inserirJogo(Jogo jogo) throws SQLException
     {
         String sql = "INSERT INTO Jogo (nome_jogo, regiao, ano, id_gen) VALUES (?, ?, ?, ?)";
-        
+        try(Connection conn = ConnectionFactory.getConnection(); PreparedStatement stmt = conn.prepareStatement(sql))
+        {
+            stmt.setString(1, jogo.getNome());
+            stmt.setString(2, jogo.getRegiao());
+            stmt.setInt(3, jogo.getAno());
+        }
     }
 
-    public boolean removerJogo(String nome) {
-        for(int i = 0; i < jogos.size(); i++) {
-            if(jogos.get(i).getNome().equalsIgnoreCase(nome)) {
-                jogos.remove(i);
-                return true;
-            }
-        }
-        return false;
+    public boolean removerJogo(Geracao jogo) 
+    {
+
+        return true;
     }
 
     
