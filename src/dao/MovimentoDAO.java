@@ -15,7 +15,8 @@ public class MovimentoDAO
     public void adicionarMovimento(Movimento movimento) throws SQLException
     {
         String sql = "INSERT INTO Movimento (nome_movimento, tipo_movimento, poder, precisao, descricao) VALUES (?, ?, ?, ?, ?)";
-        try(Connection conn = ConnectionFactory.getConnection(); PreparedStatement stmt = conn.prepareStatement(sql))
+        try(Connection conn = ConnectionFactory.getConnection(); 
+        PreparedStatement stmt = conn.prepareStatement(sql))
         {
             stmt.setString(1, movimento.getNome());
             stmt.setString(2, movimento.getTipo());
@@ -30,7 +31,8 @@ public class MovimentoDAO
     {
         String sql = "DELETE FROM Movimento WHERE nome_movimento = ?";
 
-        try (Connection conn = ConnectionFactory.getConnection(); PreparedStatement stmt = conn.prepareStatement(sql)) 
+        try (Connection conn = ConnectionFactory.getConnection(); 
+        PreparedStatement stmt = conn.prepareStatement(sql)) 
         {
             stmt.setString(1, movimento.getNome());
             return stmt.executeUpdate() > 0;
@@ -42,7 +44,9 @@ public class MovimentoDAO
         List<Movimento> movimentos = new ArrayList<>();
         String sql = "SELECT nome_movimento, tipo, poder, precisao, descricao FROM movimento ORDER BY nome_movimento";
 
-        try (Connection conn = ConnectionFactory.getConnection(); PreparedStatement stmt = conn.prepareStatement(sql); ResultSet rs = stmt.executeQuery())
+        try (Connection conn = ConnectionFactory.getConnection(); 
+        PreparedStatement stmt = conn.prepareStatement(sql); 
+        ResultSet rs = stmt.executeQuery())
         {
             while (rs.next()) 
             {
