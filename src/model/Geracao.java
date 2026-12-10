@@ -50,4 +50,8 @@ public class Geracao {
 
     public void addJogo(String n, String r, int a) throws PokeEx { this.jogos.add(new Jogo(n, r, a)); }
 
+    public String csvGeracao(){
+        return this.geracao.toString() + ";" + this.plataforma;
+    }
+
 } // fim da classe

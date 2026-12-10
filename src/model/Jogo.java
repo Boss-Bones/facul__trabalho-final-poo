@@ -1,6 +1,5 @@
 package src.model;
 
-
 public class Jogo {
 
     // atributos -----------------------------------------------------
@@ -40,10 +39,14 @@ public class Jogo {
     }
     
     // -------------------- MÉTODOS ------------------
-    // tudo string pra salvar no arquivo
     public String csvJogos(){
-        return this.nome + ";" + this.regiao + ";" + this.ano; // tem que alterar
+        return this.nome + ";" + this.regiao + ";" + this.ano;
     }
 
+    @Override
+    public String toString()
+    {
+        return String.format("Nome do Jogo: %s | Região: %s | Ano de Lançamento: %d", nome, regiao, ano);
+    }
 }
 

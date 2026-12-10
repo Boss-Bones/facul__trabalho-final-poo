@@ -23,11 +23,11 @@ public class Pokemon {
         // exceçoes
 
         if(h < 1 || h > 255) throw new PokeEx("Hp Base Stat deve estar entre 1 e 255");
-        else if(attack < 1 || attack > 255) throw new PokeEx("Attack Base Stat deve estar entre 1 e 255");
-        else if(defense < 1 || defense > 255) throw new PokeEx("Defense Base Stat deve estar entre 1 e 255");
-        else if(special_attack < 1 || special_attack > 255) throw new PokeEx("Special Attack Base Stat deve estar entre 1 e 255");
-        else if(special_defense < 1 || special_defense > 255) throw new PokeEx("Special Defense Base Stat deve estar entre 1 e 255");
-        else if(speed < 1 || speed > 255) throw new PokeEx("Speed Base Stat deve estar entre 1 e 255");
+        else if(a < 1 || a > 255) throw new PokeEx("Attack Base Stat deve estar entre 1 e 255");
+        else if(d < 1 || d > 255) throw new PokeEx("Defense Base Stat deve estar entre 1 e 255");
+        else if(sa < 1 || sa > 255) throw new PokeEx("Special Attack Base Stat deve estar entre 1 e 255");
+        else if(sd < 1 || sd > 255) throw new PokeEx("Special Defense Base Stat deve estar entre 1 e 255");
+        else if(sp < 1 || sp > 255) throw new PokeEx("Speed Base Stat deve estar entre 1 e 255");
 
         this.nome = n;
         this.tipo1 = t1;

@@ -28,9 +28,5 @@ public class GeracaoDAO
         return false;
     }
 
-    public String csvGeracao(){
-        return this.geracao.toString() + ";" + this.plataforma;
-    }
-
-
+    
 }
