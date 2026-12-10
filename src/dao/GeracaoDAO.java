@@ -4,6 +4,13 @@ import src.model.Geracao;
 import src.model.Jogo;
 import src.model.PokeEx;
 
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
 public class GeracaoDAO 
 {
     
@@ -14,8 +21,10 @@ public class GeracaoDAO
     public void listarTodos(){} // vai listar todos os jogos e suas respectivas gerações
     // o jogo pode estar em uma geração
 
-    public void inserirJogo(String n, String r, int a) throws PokeEx{
-        this.jogos.add(new Jogo(n,r,a));
+    public void inserirJogo(Geracao jogo) throws SQLException
+    {
+        String sql = "INSERT INTO Jogo (nome_jogo, regiao, ano, id_gen) VALUES (?, ?, ?, ?)";
+        
     }
 
     public boolean removerJogo(String nome) {

@@ -9,7 +9,7 @@ public class Jogo {
     // int mesmo, nao vou exportar 2 classes e fazer um monte de #¨&%% só pra colocar 1 numero
 
     // ---------------- CONSTRUTOR -----------------
-    public Jogo(String n, String r, int a) throws PokeEx{
+    Jogo(String n, String r, int a) throws PokeEx{
         if(a < 1996 || a > 2026){
             throw new PokeEx("Pokemon existe entre 1996 e a data atual"); // data inválida
         }

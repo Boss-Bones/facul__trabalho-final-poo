@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import src.model.Geracao;
-import src.model.Learnset;
 import src.model.Movimento;
 import src.model.PokeEx;
 import src.model.Pokemon;
@@ -70,23 +69,6 @@ public class Arquivo {
 
 
 
-
-    // acho que não vai precisar disso
-    /* 
-    public void salvarJogos(List<Jogo> j, List<Geracao> g){
-        this.nomearq = Path.of("jogos.csv");
-        List<String> lista = new ArrayList<String>();
-
-        for(int i=0; i<j.size(); i++){
-            lista.add(j.get(i).csvJogos());
-        }
-
-        Files.write(nomearq, lista);
-        // passo a lista completa pro write, não um indice de cada vez
-    }*/
-
-
-
     public void salvarPokemon(List<Pokemon> p) throws IOException {
         this.nomearq = Path.of("pokemon.csv");
 
@@ -118,12 +100,6 @@ public class Arquivo {
         Files.write(nomearq, lista);
     }
 
-
-
-
-    public void salvarLearnset(List<Learnset> l){
-        // debater com joao fernando
-    }
 
 
 
@@ -198,7 +174,4 @@ public class Arquivo {
         
     }
 
-    //public void carregarLearnset(){
-        //
-    //}
 }
