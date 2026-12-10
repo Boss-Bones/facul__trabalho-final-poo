@@ -48,8 +48,10 @@ public class Geracao {
     // -------------------- MÉTODOS ------------------
     // tudo string pra salvar no arquivo
 
-    public void addJogo(String n, String r, int a) throws PokeEx { 
-        this.jogos.add(new Jogo(n, r, a)); 
+    public Jogo addJogo(String n, String r, int a) throws PokeEx { 
+        Jogo novoJogo = new Jogo(n, r, a);
+        this.jogos.add(novoJogo); 
+        return novoJogo;
     }
 
     public String csvGeracao(){

@@ -3,6 +3,7 @@ package src.dao;
 import src.model.Geracao;
 import src.model.Jogo;
 import src.model.PokeEx;
+import src.model.Pokemon;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -16,7 +17,7 @@ public class GeracaoDAO
     
     public void inserirGeracao()
     {
-        
+
     }
     
     public void removerGeracao(){}
@@ -24,7 +25,7 @@ public class GeracaoDAO
     public void listarTodos(){} // vai listar todos os jogos e suas respectivas gerações
     // o jogo pode estar em uma geração
 
-    public void inserirJogo(Jogo jogo) throws SQLException
+    public void inserirJogo(Jogo jogo, Integer idGeracao) throws SQLException
     {
         String sql = "INSERT INTO Jogo (nome_jogo, regiao, ano, id_gen) VALUES (?, ?, ?, ?)";
         try(Connection conn = ConnectionFactory.getConnection(); PreparedStatement stmt = conn.prepareStatement(sql))
@@ -32,14 +33,49 @@ public class GeracaoDAO
             stmt.setString(1, jogo.getNome());
             stmt.setString(2, jogo.getRegiao());
             stmt.setInt(3, jogo.getAno());
+            stmt.setInt(4, idGeracao);
+            stmt.executeUpdate();
         }
     }
 
-    public boolean removerJogo(Geracao jogo) 
+    public boolean removerJogo(Jogo jogo) throws SQLException
     {
+        String sql = "DELETE FROM Jogo WHERE nome_jogo = ?";
 
-        return true;
+        try (Connection conn = ConnectionFactory.getConnection(); 
+        PreparedStatement stmt = conn.prepareStatement(sql)) 
+        {
+            stmt.setString(1, jogo.getNome());
+            return stmt.executeUpdate() > 0;
+        }
     }
 
-    
+    public List<Jogo> listarJogos() throws SQLException, PokeEx 
+    {
+        List<Jogo> jogos = new ArrayList<>();
+        String sql = """
+            SELECT j.nome_jogo, j.regiao, j.ano, g.id_gen, g.plataforma
+            FROM Jogo j
+            INNER JOIN Geracao g ON j.id_gen = g.id_gen
+            ORDER BY j.nome_jogo
+        """;
+
+        try (Connection conn = ConnectionFactory.getConnection();
+            PreparedStatement stmt = conn.prepareStatement(sql);
+            ResultSet rs = stmt.executeQuery()) 
+            {
+                while (rs.next()) 
+                {
+                    Geracao gen = new Geracao(rs.getInt("id_gen"), rs.getString("plataforma"));
+                    Jogo jogo = gen.addJogo
+                    (
+                        rs.getString("nome_jogo"),
+                        rs.getString("regiao"),
+                        rs.getInt("ano")
+                    );
+                    jogos.add(jogo);
+                }
+            }
+        return jogos;
+    }
 }
