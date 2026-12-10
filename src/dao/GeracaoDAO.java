@@ -3,7 +3,6 @@ package src.dao;
 import src.model.Geracao;
 import src.model.Jogo;
 import src.model.PokeEx;
-import src.model.Pokemon;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -15,15 +14,51 @@ import java.util.List;
 public class GeracaoDAO 
 {
     
-    public void inserirGeracao()
+    public void inserirGeracao(Geracao geracao) throws SQLException
     {
-
+        String sql = "INSERT INTO Geracao (id_gen, plataforma) VALUES (?, ?)";
+        try(Connection conn = ConnectionFactory.getConnection(); 
+        PreparedStatement stmt = conn.prepareStatement(sql))
+        {
+            stmt.setInt(1, geracao.getGeracao());
+            stmt.setString(2, geracao.getPlataforma());
+            stmt.executeUpdate();
+        }
     }
     
-    public void removerGeracao(){}
+    public boolean removerGeracao(Geracao geracao) throws SQLException
+    {
+        String sql = "DELETE FROM Geracao WHERE id_gen = ?";
+
+        try (Connection conn = ConnectionFactory.getConnection(); 
+        PreparedStatement stmt = conn.prepareStatement(sql)) 
+        {
+            stmt.setInt(1, geracao.getGeracao());
+            return stmt.executeUpdate() > 0;
+        }
+    }
     
-    public void listarTodos(){} // vai listar todos os jogos e suas respectivas gerações
-    // o jogo pode estar em uma geração
+    public List<Geracao> listarGeracao() throws SQLException, PokeEx
+    {
+        List<Geracao> geracoes = new ArrayList<>();
+        String sql = "SELECT id_gen, plataforma FROM Geracao ORDER BY id_gen";
+
+        try (Connection conn = ConnectionFactory.getConnection(); 
+        PreparedStatement stmt = conn.prepareStatement(sql); 
+        ResultSet rs = stmt.executeQuery())
+        {
+            while (rs.next()) 
+            {
+                Geracao geracao = new Geracao
+                (
+                    rs.getInt("id_gen"),
+                    rs.getString("plataforma")
+                );
+                geracoes.add(geracao);
+            }
+        }
+        return geracoes;
+    }
 
     public void inserirJogo(Jogo jogo, Integer idGeracao) throws SQLException
     {
