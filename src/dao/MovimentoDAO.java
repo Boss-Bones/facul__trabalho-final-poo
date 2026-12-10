@@ -42,7 +42,7 @@ public class MovimentoDAO
     public List<Movimento> listarMovimento() throws SQLException, PokeEx
     {
         List<Movimento> movimentos = new ArrayList<>();
-        String sql = "SELECT nome_movimento, tipo, poder, precisao, descricao FROM movimento ORDER BY nome_movimento";
+        String sql = "SELECT nome_movimento, tipo, poder, precisao, descricao FROM Movimento ORDER BY nome_movimento";
 
         try (Connection conn = ConnectionFactory.getConnection(); 
         PreparedStatement stmt = conn.prepareStatement(sql); 
