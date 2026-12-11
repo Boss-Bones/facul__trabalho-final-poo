@@ -38,7 +38,7 @@ public class GeracaoDAO
         }
     }
     
-    public List<Geracao> listarGeracao() throws SQLException, PokeEx
+    static public List<Geracao> listarGeracao() throws SQLException, PokeEx
     {
         List<Geracao> geracoes = new ArrayList<>();
         String sql = "SELECT id_gen, plataforma FROM Geracao ORDER BY id_gen";

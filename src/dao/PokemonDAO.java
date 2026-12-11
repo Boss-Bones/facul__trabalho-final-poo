@@ -43,7 +43,7 @@ public class PokemonDAO
         }
     }
 
-    public List<Pokemon> listarPokemon() throws SQLException, PokeEx
+    static public List<Pokemon> listarPokemon() throws SQLException, PokeEx
     {
         List<Pokemon> pokemons = new ArrayList<>();
         String sql = "SELECT nome_pokemon, tipo1, tipo2, hp, ataque, defesa, ataque_especial, defesa_especial, velocidade FROM Pokemon ORDER BY nome_pokemon";

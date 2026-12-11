@@ -1,74 +1,75 @@
 package src;
 
-import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
 import src.model.Geracao;
-import src.model.Jogo;
 import src.model.Movimento;
 import src.model.PokeEx;
 import src.model.Pokemon;
+import src.view.Pokedex;
+import java.awt.GridBagLayout;
+import java.io.IOException;
+import java.util.ArrayList;
+import javax.swing.JFrame;
+import javax.swing.JPanel;
 import src.service.Arquivo;
+import src.dao.*;
 
 public class Main {
     public static void main(String[] args) {
+        // ----------- Dados principais -----------
         Arquivo arquivo = new Arquivo();
 
-        try {
-            // 1. Criando objetos de teste
-            List<Pokemon> pokemonsSalvar = new ArrayList<>();
-            pokemonsSalvar.add(new Pokemon("Bulbasaur", "Grama", "Venenoso", 45, 49, 49, 65, 65, 45));
-            pokemonsSalvar.add(new Pokemon("Charmander", "Fogo", "", 39, 52, 43, 60, 50, 65));
+        ArrayList<Pokemon> pokemons = new ArrayList<>();
+        ArrayList<Movimento> movimentos = new ArrayList<>();
+        ArrayList<Geracao> geracoes = new ArrayList<>();
 
-            List<Movimento> movimentosSalvar = new ArrayList<>();
-            movimentosSalvar.add(new Movimento("Lanca-Chamas", "Fogo", 90, 100, "Pode causar queimadura"));
-            movimentosSalvar.add(new Movimento("Folha Navalha", "Grama", 55, 95, "Alta chance de critico"));
-
-            Geracao gen1 = new Geracao(1, "Game Boy");
-            gen1.addJogo("Pokemon Red", "Kanto", 1996);
-            gen1.addJogo("Pokemon Blue", "Kanto", 1996);
-
-            List<Geracao> geracoesSalvar = new ArrayList<>();
-            geracoesSalvar.add(gen1);
-
-            // 2. Gravando nos arquivos (pokemon.csv, movimento.csv e geracao1.csv)
-            arquivo.salvarPokemon(pokemonsSalvar);
-            arquivo.salvarMovimento(movimentosSalvar);
-            arquivo.salvarGeracao(geracoesSalvar);
-            System.out.println("Arquivos CSV gerados com sucesso!\n");
-
-            // 3. Lendo os arquivos de volta para novas listas
-            ArrayList<Pokemon> pokemonsLidos = new ArrayList<>();
-            ArrayList<Movimento> movimentosLidos = new ArrayList<>();
-            ArrayList<Geracao> geracoesLidas = new ArrayList<>();
-
-            arquivo.carregarPokemon(pokemonsLidos);
-            arquivo.carregarMovimento(movimentosLidos);
-            arquivo.carregarGeracao(geracoesLidas);
-
-            // 4. Exibindo no console para validar a leitura
-            System.out.println("=== POKEMONS LIDOS DO CSV ===");
-            for (Pokemon p : pokemonsLidos) {
-                System.out.println(p.csvPokemon());
+        if(args[0].equals("arq")){
+            try {
+                arquivo.carregarPokemon(pokemons);
+                arquivo.carregarMovimento(movimentos);
+                arquivo.carregarGeracao(geracoes);
+            } catch (PokeEx e) {
+                System.err.println("Erro de validacao (PokeEx): " + e.getMessage());
+            } catch (IOException e) {
+                System.err.println("Erro ao manipular arquivo: " + e.getMessage());
             }
-
-            System.out.println("\n=== MOVIMENTOS LIDOS DO CSV ===");
-            for (Movimento m : movimentosLidos) {
-                System.out.println(m.csvMovimento());
+        } else {
+            System.out.println(args[0] == "arq");
+            try {
+                pokemons = new ArrayList<Pokemon>(PokemonDAO.listarPokemon());
+                movimentos = new ArrayList<Movimento>(MovimentoDAO.listarMovimento());
+                geracoes = new ArrayList<Geracao>(GeracaoDAO.listarGeracao());
+            } catch (Exception e) {
+                return;
             }
-
-            System.out.println("\n=== GERACOES E JOGOS LIDOS DO CSV ===");
-            for (Geracao g : geracoesLidas) {
-                System.out.println("Geracao " + g.getGeracao() + " (" + g.getPlataforma() + ")");
-                for (Jogo j : g.getJogos()) {
-                    System.out.println("  - " + j.csvJogos());
-                }
-            }
-
-        } catch (PokeEx e) {
-            System.err.println("Erro de validacao (PokeEx): " + e.getMessage());
-        } catch (IOException e) {
-            System.err.println("Erro ao manipular arquivo: " + e.getMessage());
         }
+
+        // ----------- Iniciais -----------
+
+        // Váriaveis principais
+        int largura = 900;
+        int altura = 750;
+        int largura_janela = 400;
+        int altura_janela = 300;
+
+        // Configuração de janela inicial
+        JFrame janela = new JFrame("Pokedex"); // Cria a janela na memória
+        janela.setSize(largura_janela, altura_janela); // Configura um tamanho (inicialmente 0x0)
+        janela.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); // Configura uma ação padrão ao fechar a janela, que é finalizar a execução do código
+
+        // ----------- Inicio da organização da janela -----------
+
+        // Fundo, para centralizar tudo
+        JPanel fundo = new JPanel(new GridBagLayout());
+        janela.add(fundo);
+
+        // A Pokedex em si
+        Pokedex pokedex = new Pokedex(largura, altura, 1500, pokemons, movimentos, geracoes);
+        fundo.add(pokedex);
+
+        pokedex.getControleSec();
+        
+        // Mostrar a janela pronta
+        //janela.pack();
+        janela.setVisible(true); // Mostrar a janela
     }
 }

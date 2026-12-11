@@ -6,7 +6,7 @@ import java.sql.SQLException;
 
 public class ConnectionFactory 
 {
-    private static final String URL = "jdbc:postgresql://localhost:5432/pokedex";
+    private static final String URL = "jdbc:postgresql://100.118.251.102:5432/pokedex";
     private static final String USUARIO = "postgres";
     private static final String SENHA = "sua_senha";
 
